@@ -1,0 +1,10 @@
+{
+  "certificatePath": "C:\\path\\to\\codesign.pfx",
+  "certificatePasswordEnv": "SIGNING_CERT_PASSWORD",
+  "timestampUrl": "http://timestamp.digicert.com",
+  "digestAlgorithm": "SHA256",
+  "files": [
+    "SkyesSatchel.exe",
+    "skyes_satchel.dll"
+  ]
+}
