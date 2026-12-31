@@ -1,0 +1,40 @@
+# Copyright (c) 2026 Aporia Nous. See LICENSE.
+name: Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          update: false
+          install: mingw-w64-x86_64-gcc
+
+      - name: Build unsigned binaries
+        shell: cmd
+        run: source\build.bat
+
+      - name: Confirm outputs
+        shell: cmd
+        run: |
+          if not exist SkyesSatchel.exe exit /b 1
+          if not exist skyes_satchel.dll exit /b 1
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: skyes-satchel-unsigned
+          path: |
+            SkyesSatchel.exe
+            skyes_satchel.dll
+          if-no-files-found: error

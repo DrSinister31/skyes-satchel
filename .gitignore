@@ -1,0 +1,57 @@
+# Build outputs
+*.exe
+*.dll
+*.pdb
+*.obj
+*.o
+*.res
+*.lib
+*.exp
+dist/
+bin/
+obj/
+
+# Certificates, keys, and signing material
+*.pfx
+*.p12
+*.pvk
+*.snk
+*.key
+*.pem
+*.cer
+*.crt
+*.spc
+*.p7b
+*.p7c
+
+# Azure Trusted Signing / Artifact Signing
+metadata.json
+signing*.json
+!signing.local.json.example
+
+# Local secrets and environment
+.env
+.env.*
+!.env.example
+*.secrets
+local.props
+signing.local.json
+sign-local.*
+
+# Publish profiles
+*.pubxml
+*.pubxml.user
+*.publishsettings
+PublishProfiles/
+
+# User-specific config and save backups
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+*.skye-bak
+*.skye-tmp
+EldenRing-backup-*/
+setup.txt
+SkyesSatchel/
